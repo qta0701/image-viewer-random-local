@@ -320,6 +320,13 @@ document.addEventListener('DOMContentLoaded', async () => {
             return;
         }
 
+        // 백틱(`) 키는 영문/한글 IME 상태와 무관하게 이미지 복사 단축키로 동작
+        if (!e.ctrlKey && !e.altKey && !e.metaKey && (e.key === '`' || (e.code === 'Backquote' && !e.shiftKey))) {
+            e.preventDefault();
+            executeCopyImage();
+            return;
+        }
+
         switch (e.key) {
             case 'Escape':
                 if (isFullscreen) window.api.exitFullscreen();
